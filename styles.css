@@ -1,0 +1,136 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* One text size throughout. Bold marks a title, nothing else changes */
+:root {
+  --ink: #252525;
+  --paper: #f6f6f6;
+  --side: 16px;
+  --line: 20px;      /* one line of text, used for all vertical spacing */
+  --gap: 12px;       /* between pictures */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; }
+h1, h2, h3 { font-weight: 700; }
+p { text-wrap: pretty; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 15.5px/var(--line) Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+img { display: block; width: 100%; object-fit: cover; }
+
+/* Phone first: about, then the work, one column */
+.page { max-width: 1920px; margin: 0 auto; padding: 20px var(--side) 0; }
+
+.about > * + *, .words > * + * { margin-top: var(--line); }
+.about a, .last a { white-space: nowrap; }
+.words a, .last a { padding-block: 12px; } /* easier to tap */
+.about .portrait { display: none; }
+
+.entry { padding-top: calc(var(--line) * 3); }
+.first, .ruled { margin-top: calc(var(--line) * 2.5); border-top: 1px solid var(--ink); padding-top: calc(var(--line) * 2); }
+
+.media { margin-top: var(--line); }
+
+/* The first picture is large, the rest sit two to a row below it */
+.pictures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.pictures > :first-child, .portrait-phone { grid-column: 1 / -1; }
+.pictures img { aspect-ratio: 3 / 2; }
+.pictures .wide img { aspect-ratio: 16 / 9; }
+.square img, .pictures .whole img { aspect-ratio: 1; }
+.pictures .tall img, .portrait-phone.portrait-phone { aspect-ratio: 3 / 4; }
+
+/* A silent loop sits on top of its still. The whole picture is the pause button */
+.loop { position: relative; }
+.loop video, .loop button { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loop video { object-fit: cover; }
+.loop button { padding: 0; border: 0; background: none; cursor: pointer; }
+.ski img, .ski video { object-position: 50% 41%; } /* keeps the elevation dial and the skier in view */
+
+.last { padding-bottom: calc(var(--line) * 4); }
+
+@media (max-width: 699px) {
+  .about a { padding-block: 12px; }
+}
+
+/* Tablet: about stays on the left, words above pictures on the right */
+@media (min-width: 700px) {
+  :root { --side: 24px; --gap: 20px; }
+
+  .page { display: grid; grid-template-columns: 31fr 65fr; column-gap: 4%; padding-top: 24px; }
+  .portrait-phone { display: none; }
+  .about .portrait { display: block; aspect-ratio: 3 / 4; margin-top: calc(var(--line) * 2); }
+
+  .first { margin-top: 0; padding-top: 0; border-top: 0; }
+  .ruled { margin-top: calc(var(--line) * 4); }
+  .entry.ruled { padding-top: calc(var(--line) * 2); }
+}
+
+/* The about column stays put while the work scrolls. The portrait gives way first on short screens */
+@media (min-width: 700px) and (min-height: 640px) {
+  .about {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    max-height: 100vh;
+    margin-top: -24px;
+    padding: 24px 0;
+  }
+  .about > * { flex: none; }
+  .about .portrait { flex: 0 1 auto; min-height: 0; object-position: 50% 30%; }
+}
+
+/* Desktop: about, words, pictures. Proportions measured at 1440: 308, 326 and 677px */
+@media (min-width: 1100px) {
+  :root { --side: 26px; --gap: 30px; }
+
+  .page { grid-template-columns: 308fr 1028fr; column-gap: 52px; }
+  .entry { display: grid; grid-template-columns: 326fr 677fr; column-gap: 25px; padding-top: calc(var(--line) * 4); }
+  .first { padding-top: 0; }
+  .media { margin-top: 4px; } /* lines the picture up with the top of the letters */
+}
+
+/* Film shown over the page */
+.film {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 56px var(--side);
+  border: 0;
+  background: #000;
+}
+.film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.film button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 32px/44px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.film :focus-visible { outline-color: #fff; outline-offset: -4px; }
